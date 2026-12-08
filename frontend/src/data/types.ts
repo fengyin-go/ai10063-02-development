@@ -19,6 +19,10 @@ export type ModuleMeta = {
   actionTargets: Record<string, string>
   hold?: { action: string; source: string; match_field: string; source_status: string; message: string } | null
   metrics: string[]
+  /** 开启渐进统计轮次加载：首批即渲染，全量分布随开轮快照立即给出。 */
+  progressive?: boolean
+  /** 渐进模式每批条数。 */
+  batchSize?: number
 }
 
 export type PageResult = {

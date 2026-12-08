@@ -11,6 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.contract_ai import router as ai_router
 from app.config import settings
 from app.routers import ROUTERS
+from app.routers.progressive import router as progressive_router
 from app.store import store
 
 app = FastAPI(title="AI 智能合同审查台", version="1.0.0")
@@ -37,6 +38,8 @@ def overview() -> dict[str, object]:
 
 # 资源路由含 /api/{module}，必须放在 health / overview 之后注册，
 # 否则固定路径会被动态路径抢先匹配。
+# 渐进统计轮次路由是多段固定路径，也要先于通用 /api/{module}/{entry_id} 注册。
 app.include_router(ai_router)
+app.include_router(progressive_router)
 for module in ROUTERS:
     app.include_router(module.router)

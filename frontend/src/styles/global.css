@@ -251,3 +251,152 @@ h2 {
     max-height: 90dvh;
   }
 }
+
+/* ---------------------------------------------------------------------------
+ * 渐进统计轮次（合同工作台）
+ * ------------------------------------------------------------------------- */
+.status-legend { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 6px 0 14px; }
+.legend-item { font-size: 13px; color: #344e40; background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; }
+.legend-item strong { font-family: "IBM Plex Mono", monospace; }
+.legend-version { margin-left: 6px; color: #8a6d1f; font-style: normal; font-size: 11px; }
+
+.round-panel {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 0 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.round-panel[data-state="incomplete"] { border-color: #d9a441; box-shadow: 0 0 0 3px rgb(217 164 65 / 12%); }
+.round-panel[data-state="sealed"] { border-color: #5b8c6e; }
+.round-panel[data-state="closed"] { border-color: #175849; box-shadow: 0 0 0 3px rgb(23 88 73 / 10%); }
+
+.round-banner {
+  display: flex; flex-direction: column; gap: 4px;
+  border-radius: 10px; padding: 12px 14px; font-size: 13px; line-height: 1.6;
+  border: 1px solid transparent;
+}
+.round-banner strong { font-size: 15px; }
+.banner-loading { background: #eef2f6; color: #334155; border-color: #d8dee6; }
+.banner-incomplete { background: #fdf6e7; color: #6b4e12; border-color: #e3c584; }
+.banner-sealing { background: #eaf1fb; color: #1e4072; border-color: #b9cdee; }
+.banner-sealed { background: #edf6ef; color: #1d5236; border-color: #b7d6c2; }
+.banner-closed { background: #e3f0e8; color: #143d2e; border-color: #8fbda4; }
+
+.drift-alert {
+  background: #fff7ed; border: 1px solid #f0c98f; border-radius: 10px;
+  padding: 10px 14px; font-size: 12.5px; line-height: 1.7; color: #7c4a12;
+}
+.drift-alert ul { margin: 6px 0; padding-left: 20px; }
+.drift-alert p { margin: 4px 0 0; }
+
+.round-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.round-meta-item { background: #f6f9f7; border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; display: flex; flex-direction: column; gap: 2px; }
+.round-meta-item span { font-size: 12px; color: var(--muted); }
+.round-meta-item strong { font-size: 14px; font-family: "IBM Plex Mono", monospace; word-break: break-all; }
+
+.batch-timing-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+.batch-timing { width: 100%; border-collapse: collapse; font-size: 12.5px; background: #fff; }
+.batch-timing th, .batch-timing td { border-bottom: 1px solid #e7ede9; padding: 7px 10px; text-align: left; white-space: nowrap; }
+.batch-timing th { background: #eef3ef; color: #344e40; position: sticky; top: 0; }
+.batch-timing tr[data-state="pending"] td { color: #9a7b2f; }
+.batch-timing tr[data-state="done"] td:nth-child(3) { color: #1d6b43; font-weight: 600; }
+.batch-timing tr[data-state="error"] td { color: #b42318; }
+.batch-pending { animation: pulse-dot 1.2s ease-in-out infinite; }
+@keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+
+.round-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.round-action-hint { font-size: 12.5px; color: var(--muted); margin-right: 4px; }
+
+.sign-ledger, .evidence-ledger, .version-exports { border-top: 1px dashed var(--border); padding-top: 10px; }
+.sign-ledger h4, .evidence-ledger h4 { margin: 0 0 8px; font-size: 14px; color: #173c32; }
+.sign-ledger table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.sign-ledger th, .sign-ledger td { border-bottom: 1px solid #e7ede9; padding: 6px 8px; text-align: left; vertical-align: top; }
+.sign-ledger th { color: var(--muted); font-weight: 600; }
+.evidence-ledger ul { margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.9; color: #344e40; }
+.evidence-ledger code { background: #eef3ef; padding: 1px 5px; border-radius: 4px; font-size: 11.5px; }
+.version-exports { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 13px; }
+.version-exports .link { font-size: 13px; }
+.round-notice { margin: 0; color: #1d6b43; font-size: 13px; background: #edf6ef; border-radius: 8px; padding: 8px 12px; }
+.footer-round { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; }
+
+.modal-wide { width: min(880px, 100%); }
+.text-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; margin: 0 0 12px; }
+.text-meta div { display: flex; gap: 8px; font-size: 13px; }
+.text-meta dt { color: var(--muted); flex: 0 0 64px; }
+.text-meta dd { margin: 0; }
+.contract-text {
+  max-height: 46vh; overflow: auto; white-space: pre-wrap; line-height: 1.9;
+  background: #f8faf8; border: 1px solid var(--border); border-radius: 8px;
+  padding: 14px 16px; font-size: 13.5px; color: #22332b;
+}
+.text-link { color: #175849; font-weight: 600; }
+
+/* 场景控制台 */
+.scenario-console {
+  margin: 22px 0 8px;
+  background: linear-gradient(180deg, #fbfdfb, #f4f8f5);
+  border: 1px solid #c4d4ca;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.scenario-console[data-standalone="true"] { max-width: 980px; margin: 24px auto; }
+.scenario-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.scenario-head h3 { margin: 0 0 4px; font-size: 17px; color: #173c32; }
+.scenario-head p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+.scenario-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+.scenario-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+.scenario-field input, .scenario-field select {
+  font: inherit; border: 1px solid #9eafa4; border-radius: 6px; padding: 8px 10px; background: #fff;
+}
+.scenario-field input[readonly] { background: #eef3ef; color: #344e40; }
+.scenario-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.scenario-result {
+  min-height: 22px; font-size: 13px; line-height: 1.7; color: #1d5236;
+  background: #fff; border: 1px dashed #b7d6c2; border-radius: 8px; padding: 8px 12px;
+  white-space: pre-wrap; word-break: break-all;
+}
+.scenario-result.error { color: #b42318; border-color: #e3a39c; background: #fdf3f2; }
+.scenario-status { font-size: 12.5px; color: #344e40; line-height: 1.9; }
+.scenario-status p { margin: 2px 0; }
+.gate-chip {
+  display: inline-block; margin: 0 6px 2px 0; padding: 2px 10px; border-radius: 999px;
+  background: #eef3ef; border: 1px solid var(--border); font-size: 11.5px; font-family: "IBM Plex Mono", monospace;
+}
+.gate-chip[data-armed="true"] { background: #fdf6e7; border-color: #e3c584; color: #6b4e12; }
+
+@media (max-width: 720px) {
+  .scenario-grid, .text-meta { grid-template-columns: 1fr; }
+  .round-meta-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* 紧凑轮次状态条（位于统计卡/分布与表格之间，保证首行进入首屏） */
+.round-strip {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 0 0 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.round-strip[data-state="incomplete"] { border-color: #d9a441; box-shadow: 0 0 0 3px rgb(217 164 65 / 12%); }
+.round-strip[data-state="sealed"] { border-color: #5b8c6e; }
+.round-strip[data-state="closed"] { border-color: #175849; box-shadow: 0 0 0 3px rgb(23 88 73 / 10%); }
+.round-strip .round-banner { padding: 10px 12px; }
+.round-strip-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.strip-chip {
+  font-size: 12px; color: #344e40; background: #f4f8f5;
+  border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px;
+  font-family: "IBM Plex Mono", "PingFang SC", monospace;
+}
+.strip-drift { background: #fff7ed; border-color: #f0c98f; color: #7c4a12; }
+.progress-track { height: 6px; border-radius: 999px; background: #e7ede9; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #708c70, #175849); transition: width 0.3s ease; }
+.round-strip[data-state="incomplete"] .progress-fill { background: linear-gradient(90deg, #e3c584, #d9a441); }
+.panel-title { margin: 0 0 8px; font-size: 15px; color: #173c32; }

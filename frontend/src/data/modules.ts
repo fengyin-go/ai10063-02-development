@@ -13,6 +13,8 @@ export const MODULES: ModuleMeta[] = [
     hold: null,
     actionTargets: {"登记合同": "已确认", "提交确认": "待确认", "撤回记录": "已撤回"},
     metrics: ["合同总数", "待确认合同", "已确认合同"],
+    progressive: true,
+    batchSize: 100,
   },
   {
     key: "clause_dict",

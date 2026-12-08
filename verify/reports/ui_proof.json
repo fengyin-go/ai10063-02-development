@@ -1,0 +1,1098 @@
+{
+  "generatedAt": "2026-12-08T19:07:20.069Z",
+  "browserVersion": "159.0.8154.6",
+  "setup": {
+    "ok": true,
+    "manifest": {
+      "prepared_at": "2026-12-09T03:07:20.349+08:00",
+      "module": "contract",
+      "count": 401,
+      "anchor_id": 201,
+      "anchor_code": "CONT-0201",
+      "baseline_distribution": {
+        "total": 401,
+        "by_status": {
+          "草稿": 15,
+          "待确认": 251,
+          "已确认": 126,
+          "已撤回": 9
+        },
+        "by_bucket": {
+          "待审": 266,
+          "已审": 126,
+          "其他": 9
+        }
+      },
+      "grants": {
+        "甲": {
+          "signer": "甲",
+          "grant_id": "AUTH-JIA-HISTORICAL-ROUND",
+          "authority": "round_original_closure",
+          "allowed_versions": [
+            "V0"
+          ],
+          "allowed_kinds": [
+            "closure",
+            "evidence"
+          ],
+          "historical": true,
+          "note": "旧轮汇总签收人甲：已取得历史复核权，可对本轮开启时钉住的原版 V0 办理一次核销签收；首批已读页面由其留存为证据。"
+        },
+        "乙": {
+          "signer": "乙",
+          "grant_id": "AUTH-YI-ONE-CORRECTION",
+          "authority": "correction_and_takeover",
+          "allowed_versions": [
+            "C1",
+            "V1"
+          ],
+          "allowed_kinds": [
+            "correction",
+            "closure"
+          ],
+          "can_submit_correction": true,
+          "max_corrections": 1,
+          "note": "新人乙：被授权以本轮为起点办理一次更正——可签署更正增量 C1；若整轮尚未签收，也可接手并对更正后重基版本 V1 办理整轮核销。两种处置在同一轮中互斥为结案路径。"
+        }
+      },
+      "batch_size_default": 100,
+      "batch_count": 5,
+      "gate": {
+        "gates": [
+          {
+            "name": "contract-last",
+            "target": "progressive-last",
+            "armed": false,
+            "armed_at": "2026-12-09T03:07:17.454+08:00",
+            "release_reason": "correction:CORR-201",
+            "released_at": "2026-12-09T03:07:18.477+08:00",
+            "reason": "armed"
+          },
+          {
+            "name": "contract-legacy-last",
+            "target": null,
+            "armed": false,
+            "release_reason": "prepare-reset",
+            "released_at": "2026-12-09T03:07:17.446+08:00"
+          }
+        ]
+      }
+    }
+  },
+  "d0": {
+    "草稿": 15,
+    "待确认": 251,
+    "已确认": 126,
+    "已撤回": 9
+  },
+  "timeline": [
+    {
+      "window": "window1-workbench",
+      "method": "GET",
+      "path": "/src/api/progressive.ts",
+      "startWall": "2026-12-08T19:07:20.751Z",
+      "t0": 1264.381251,
+      "status": 200,
+      "ms": 2,
+      "failed": null
+    },
+    {
+      "window": "window1-workbench",
+      "method": "GET",
+      "path": "/src/api/backend-service.ts",
+      "startWall": "2026-12-08T19:07:20.753Z",
+      "t0": 1265.690959,
+      "status": 200,
+      "ms": 1,
+      "failed": null
+    },
+    {
+      "window": "window1-workbench",
+      "method": "GET",
+      "path": "/src/api/client.ts",
+      "startWall": "2026-12-08T19:07:20.754Z",
+      "t0": 1266.626709,
+      "status": 200,
+      "ms": 12,
+      "failed": null
+    },
+    {
+      "window": "window1-workbench",
+      "method": "GET",
+      "path": "/api/progressive/scenario/status",
+      "startWall": "2026-12-08T19:07:20.809Z",
+      "t0": 1321.739834,
+      "status": 200,
+      "ms": 38,
+      "failed": null
+    },
+    {
+      "window": "window1-workbench",
+      "method": "POST",
+      "path": "/api/progressive/rounds",
+      "startWall": "2026-12-08T19:07:20.809Z",
+      "t0": 1322.060417,
+      "status": 200,
+      "ms": 89,
+      "failed": null
+    },
+    {
+      "window": "window1-workbench",
+      "method": "GET",
+      "path": "/api/progressive/rounds/R-20261209-0001/batches/0",
+      "startWall": "2026-12-08T19:07:20.899Z",
+      "t0": 1411.579209,
+      "status": 200,
+      "ms": 172,
+      "failed": null
+    },
+    {
+      "window": "window1-workbench",
+      "method": "GET",
+      "path": "/api/progressive/rounds/R-20261209-0001/batches/1",
+      "startWall": "2026-12-08T19:07:21.082Z",
+      "t0": 1595.262751,
+      "status": 200,
+      "ms": 141,
+      "failed": null
+    },
+    {
+      "window": "window1-workbench",
+      "method": "GET",
+      "path": "/api/progressive/rounds/R-20261209-0001/batches/2",
+      "startWall": "2026-12-08T19:07:21.239Z",
+      "t0": 1751.535459,
+      "status": 200,
+      "ms": 152,
+      "failed": null
+    },
+    {
+      "window": "window1-workbench",
+      "method": "GET",
+      "path": "/api/progressive/rounds/R-20261209-0001/batches/3",
+      "startWall": "2026-12-08T19:07:21.406Z",
+      "t0": 1918.624251,
+      "status": 200,
+      "ms": 189,
+      "failed": null
+    },
+    {
+      "window": "window1-workbench",
+      "method": "GET",
+      "path": "/api/progressive/rounds/R-20261209-0001/batches/4",
+      "startWall": "2026-12-08T19:07:21.614Z",
+      "t0": 2127.233459,
+      "status": 200,
+      "ms": 2542,
+      "failed": null
+    },
+    {
+      "window": "window1-workbench",
+      "method": "GET",
+      "path": "/api/progressive/rounds/R-20261209-0001",
+      "startWall": "2026-12-08T19:07:22.397Z",
+      "t0": 2910.318501,
+      "status": 200,
+      "ms": 52,
+      "failed": null
+    },
+    {
+      "window": "window1-workbench",
+      "method": "GET",
+      "path": "/api/contract/1",
+      "startWall": "2026-12-08T19:07:23.399Z",
+      "t0": 3911.513002,
+      "status": 200,
+      "ms": 23,
+      "failed": null
+    },
+    {
+      "window": "window2-console",
+      "method": "GET",
+      "path": "/src/api/progressive.ts",
+      "startWall": "2026-12-08T19:07:23.635Z",
+      "t0": 4147.689169,
+      "status": 200,
+      "ms": 3,
+      "failed": null
+    },
+    {
+      "window": "window2-console",
+      "method": "GET",
+      "path": "/src/api/backend-service.ts",
+      "startWall": "2026-12-08T19:07:23.636Z",
+      "t0": 4148.467044,
+      "status": 200,
+      "ms": 2,
+      "failed": null
+    },
+    {
+      "window": "window2-console",
+      "method": "GET",
+      "path": "/src/api/client.ts",
+      "startWall": "2026-12-08T19:07:23.637Z",
+      "t0": 4150.31771,
+      "status": 200,
+      "ms": 1,
+      "failed": null
+    },
+    {
+      "window": "window2-console",
+      "method": "GET",
+      "path": "/api/progressive/scenario/status",
+      "startWall": "2026-12-08T19:07:23.666Z",
+      "t0": 4178.763044,
+      "status": 200,
+      "ms": 48,
+      "failed": null
+    },
+    {
+      "window": "window2-console",
+      "method": "POST",
+      "path": "/api/progressive/scenario/correct-anchor",
+      "startWall": "2026-12-08T19:07:23.814Z",
+      "t0": 4326.486252,
+      "status": 200,
+      "ms": 236,
+      "failed": null
+    },
+    {
+      "window": "window1-workbench",
+      "method": "GET",
+      "path": "/api/progressive/rounds/R-20261209-0001",
+      "startWall": "2026-12-08T19:07:23.897Z",
+      "t0": 4410.292252,
+      "status": 200,
+      "ms": 53,
+      "failed": null
+    },
+    {
+      "window": "window2-console",
+      "method": "GET",
+      "path": "/api/progressive/scenario/status",
+      "startWall": "2026-12-08T19:07:24.052Z",
+      "t0": 4565.015336,
+      "status": 200,
+      "ms": 21,
+      "failed": null
+    },
+    {
+      "window": "window1-workbench",
+      "method": "POST",
+      "path": "/api/progressive/rounds/R-20261209-0001/seal",
+      "startWall": "2026-12-08T19:07:24.163Z",
+      "t0": 4676.096002,
+      "status": 200,
+      "ms": 143,
+      "failed": null
+    },
+    {
+      "window": "window1-workbench",
+      "method": "GET",
+      "path": "/api/progressive/rounds/R-20261209-0001",
+      "startWall": "2026-12-08T19:07:25.397Z",
+      "t0": 5909.761545,
+      "status": 200,
+      "ms": 36,
+      "failed": null
+    },
+    {
+      "window": "window1-workbench",
+      "method": "GET",
+      "path": "/api/progressive/rounds/R-20261209-0001/export?version=V0",
+      "startWall": "2026-12-08T19:07:25.827Z",
+      "t0": 6340.174836,
+      "status": 200,
+      "ms": 35,
+      "failed": null
+    },
+    {
+      "window": "window1-workbench",
+      "method": "GET",
+      "path": "/api/progressive/rounds/R-20261209-0001/export?version=C1",
+      "startWall": "2026-12-08T19:07:25.927Z",
+      "t0": 6439.456086,
+      "status": 200,
+      "ms": 27,
+      "failed": null
+    },
+    {
+      "window": "window1-workbench",
+      "method": "POST",
+      "path": "/api/progressive/rounds/R-20261209-0001/sign",
+      "startWall": "2026-12-08T19:07:26.005Z",
+      "t0": 6518.419295,
+      "status": 200,
+      "ms": 223,
+      "failed": null
+    },
+    {
+      "window": "window1-workbench",
+      "method": "POST",
+      "path": "/api/progressive/rounds/R-20261209-0001/sign",
+      "startWall": "2026-12-08T19:07:26.390Z",
+      "t0": 6902.719503,
+      "status": 200,
+      "ms": 260,
+      "failed": null
+    },
+    {
+      "window": "window1-workbench",
+      "method": "GET",
+      "path": "/api/progressive/rounds/R-20261209-0001/export?version=V0",
+      "startWall": "2026-12-08T19:07:27.580Z",
+      "t0": 8092.853212,
+      "status": 200,
+      "ms": 41,
+      "failed": null
+    },
+    {
+      "window": "window1-workbench",
+      "method": "GET",
+      "path": "/api/progressive/rounds/R-20261209-0001/export?version=C1",
+      "startWall": "2026-12-08T19:07:27.696Z",
+      "t0": 8208.785087,
+      "status": 200,
+      "ms": 26,
+      "failed": null
+    },
+    {
+      "window": "window1-workbench",
+      "method": "GET",
+      "path": "/api/progressive/rounds/R-20261209-0001/export?version=V0",
+      "startWall": "2026-12-08T19:07:27.760Z",
+      "t0": 8273.365629,
+      "status": 200,
+      "ms": 29,
+      "failed": null
+    }
+  ],
+  "checks": [
+    {
+      "name": "检查点A 页脚显示共 401 条合同管理记录（不是 0）",
+      "ok": true,
+      "detail": "共 401 条合同管理记录"
+    },
+    {
+      "name": "检查点A 首条 row-1 真实可见且状态为待确认",
+      "ok": true,
+      "detail": {
+        "status": "待确认",
+        "visible": true,
+        "rect": {
+          "x": 258,
+          "y": 644,
+          "w": 1138,
+          "h": 110
+        },
+        "text": "渐进演练合同第001号 上海云启数据股份有限公司 2026-10-02 CONT-0001 李四 V2.0 401条渐进统计演练固定数据 · 第1条 待确认 查看原文 登记合同 提交确认 撤回记录",
+        "viewTextButton": true,
+        "viewTextVisible": true
+      }
+    },
+    {
+      "name": "检查点A 首行提供「查看原文」按钮且可见",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "检查点A 未完成横幅明确标识「汇总未完成」",
+      "ok": true,
+      "detail": "统计轮次 R-20261209-0001 汇总未完成 已收批次 4/5（400/401 条）， 末批在途不遮挡首条记录；全量分布取自开轮快照 V0，可先查看原文与办理，齐备封存后再提交统计复核。"
+    },
+    {
+      "name": "检查点A 全量状态分布首屏可见且等于 D0",
+      "ok": true,
+      "detail": [
+        {
+          "testid": "legend-草稿",
+          "text": "草稿：15V0 快照",
+          "count": 15
+        },
+        {
+          "testid": "legend-待确认",
+          "text": "待确认：251V0 快照",
+          "count": 251
+        },
+        {
+          "testid": "legend-已确认",
+          "text": "已确认：126V0 快照",
+          "count": 126
+        },
+        {
+          "testid": "legend-已撤回",
+          "text": "已撤回：9V0 快照",
+          "count": 9
+        }
+      ]
+    },
+    {
+      "name": "检查点A 表格已渲染前 400 行而 row-401 尚未到达",
+      "ok": true,
+      "detail": {
+        "rows": 400,
+        "row401": false
+      }
+    },
+    {
+      "name": "检查点A 末批行处于 pending（最后一页故意停住）",
+      "ok": true,
+      "detail": {
+        "testid": "batch-row-4",
+        "state": "pending",
+        "ms": "",
+        "text": "第 5/5 批 401–401 等待中… — — —"
+      }
+    },
+    {
+      "name": "原文弹窗在汇总未齐时可打开并包含合同原文",
+      "ok": true,
+      "detail": {
+        "len": 118
+      }
+    },
+    {
+      "name": "从页面读数取得裸轮次编号",
+      "ok": true,
+      "detail": "R-20261209-0001"
+    },
+    {
+      "name": "第二窗口轮次输入框回填正确",
+      "ok": true,
+      "detail": {
+        "filledRoundId": "R-20261209-0001",
+        "roundId": "R-20261209-0001"
+      }
+    },
+    {
+      "name": "第二窗口更正受理成功（CORR-201，待确认→已确认，操作人乙）",
+      "ok": true,
+      "detail": "更正 CORR-201-0001 已受理：#201 待确认 → 已确认（办理人 乙，数据版本 V1）；释放闸门 [\"contract-last\"]；轮次 R-20261209-0001 已挂接 C1。"
+    },
+    {
+      "name": "恢复后页脚仍为共 401 条合同管理记录",
+      "ok": true,
+      "detail": "共 401 条合同管理记录"
+    },
+    {
+      "name": "恢复后横幅显示成员齐备并封存 V0",
+      "ok": true,
+      "detail": "轮次成员已齐备并封存：版本 V0（401 名成员） 快照哈希 49f60c59be42c199；统计、页面可见状态与版本导出同属该版本，可在下方签收核销。"
+    },
+    {
+      "name": "恢复后表格 401 行且 row-401 到达",
+      "ok": true,
+      "detail": {
+        "rows": 401
+      }
+    },
+    {
+      "name": "恢复后可见状态分布与封存 V0（D0）一致",
+      "ok": true,
+      "detail": {
+        "草稿": 15,
+        "待确认": 251,
+        "已确认": 126,
+        "已撤回": 9
+      }
+    },
+    {
+      "name": "首屏归属版本保持 V0：表格 #201 仍显示更正前「待确认」",
+      "ok": true,
+      "detail": "待确认"
+    },
+    {
+      "name": "漂移对账明确解释 #201 已在实时数据移至已确认",
+      "ok": true,
+      "detail": "版本漂移对账（首屏归属版本可解释本次办理）： 合同 #201（CONT-0201）：轮次快照为「待确认」，实时数据为「已确认」 更正 CORR-201-0001：#201 待确认 → 已确认（办理人 乙，2026-12-09T03:07:23.830+08:00） 两个版本总条数均为 401，但待审/已审成员发生迁移；逐成员名册对账才能发现一条多算、一条漏算。"
+    },
+    {
+      "name": "末批页面时序行变为 done 且记录 correction:CORR-201 释放来源",
+      "ok": true,
+      "detail": {
+        "testid": "batch-row-4",
+        "state": "done",
+        "ms": "2559",
+        "text": "第 5/5 批 401–401 已到达（1 条） 2559 ms 2327 ms correction:CORR-201"
+      }
+    },
+    {
+      "name": "页面 V0 导出 401 个连续编号且 #201=待确认（与首屏/统计同版本）",
+      "ok": true,
+      "detail": {
+        "code": "CONT-0201",
+        "status": "待确认",
+        "bucket": "待审",
+        "signer": "",
+        "closing": "否",
+        "version": "V0",
+        "kind": "original"
+      }
+    },
+    {
+      "name": "页面 C1 导出 401 个连续编号且 #201=已确认（更正增量版本）",
+      "ok": true,
+      "detail": {
+        "code": "CONT-0201",
+        "status": "已确认",
+        "bucket": "已审",
+        "signer": "",
+        "closing": "否",
+        "version": "C1",
+        "kind": "correction"
+      }
+    },
+    {
+      "name": "页面签收后台账顺序为 甲/V0/整轮核销 → 乙/C1/更正签收",
+      "ok": true,
+      "detail": [
+        "1 甲 AUTH-JIA-HISTORICAL-ROUND V0（R-20261209-0001-V0） 整轮核销 2026-12-09T03:07:26.024+08:00 甲 按授权对 V0 办理统计复核核销",
+        "2 乙 AUTH-YI-ONE-CORRECTION C1（R-20261209-0001-C1） 更正签收 2026-12-09T03:07:26.405+08:00 乙 依本轮一次更正授权签署更正增量 C1"
+      ]
+    },
+    {
+      "name": "结案横幅显示甲与 V0（同一轮唯一核销）",
+      "ok": true,
+      "detail": "本轮已核销结案：甲 签收版本 V0 同一轮只允许核销一次；结案导出即版本 V0 的成员名册，后续更正走独立增量签收。"
+    },
+    {
+      "name": "签收后 V0 导出 #201=待确认、签收人甲、结案=是",
+      "ok": true,
+      "detail": {
+        "code": "CONT-0201",
+        "status": "待确认",
+        "bucket": "待审",
+        "signer": "甲",
+        "closing": "是",
+        "version": "V0",
+        "kind": "original"
+      }
+    },
+    {
+      "name": "签收后 C1 导出 #201=已确认、签收人乙",
+      "ok": true,
+      "detail": {
+        "code": "CONT-0201",
+        "status": "已确认",
+        "bucket": "已审",
+        "signer": "乙",
+        "closing": "否",
+        "version": "C1",
+        "kind": "correction"
+      }
+    },
+    {
+      "name": "页头导出与甲结案 V0 同一版本（编号哈希一致、#201 甲结案）",
+      "ok": true,
+      "detail": {
+        "header": {
+          "code": "CONT-0201",
+          "status": "待确认",
+          "bucket": "待审",
+          "signer": "甲",
+          "closing": "是",
+          "version": "V0",
+          "kind": "original"
+        },
+        "v0": {
+          "code": "CONT-0201",
+          "status": "待确认",
+          "bucket": "待审",
+          "signer": "甲",
+          "closing": "是",
+          "version": "V0",
+          "kind": "original"
+        }
+      }
+    },
+    {
+      "name": "浏览器无未捕获页面错误",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "screenshots": {
+    "A_stall_top": "ui_A_stall_top.png",
+    "A_row1": "ui_A_row1.png",
+    "A_text_modal": "ui_A_text_modal.png",
+    "window2_console": "ui_window2_console.png",
+    "B_sealed_top": "ui_B_sealed_top.png",
+    "B_row201": "ui_B_row201.png",
+    "C_closed_panel": "ui_C_closed_panel.png"
+  },
+  "exports": [
+    {
+      "name": "页面导出 V0（签收前）",
+      "file": "/workspace/verify/reports/ui_proof_V0_before_sign.csv",
+      "source": "browser-download:R-20261209-0001-V0.csv",
+      "audit": {
+        "rowCount": 401,
+        "idsContinuous1_401": true,
+        "idSetSha": "2f6d0994f30b39c6",
+        "anchor201": {
+          "code": "CONT-0201",
+          "status": "待确认",
+          "bucket": "待审",
+          "signer": "",
+          "closing": "否",
+          "version": "V0",
+          "kind": "original"
+        },
+        "statusCounts": {
+          "草稿": 15,
+          "待确认": 251,
+          "已确认": 126,
+          "已撤回": 9
+        },
+        "signers": []
+      }
+    },
+    {
+      "name": "页面导出 C1（签收前）",
+      "file": "/workspace/verify/reports/ui_proof_C1_before_sign.csv",
+      "source": "browser-download:R-20261209-0001-C1.csv",
+      "audit": {
+        "rowCount": 401,
+        "idsContinuous1_401": true,
+        "idSetSha": "2f6d0994f30b39c6",
+        "anchor201": {
+          "code": "CONT-0201",
+          "status": "已确认",
+          "bucket": "已审",
+          "signer": "",
+          "closing": "否",
+          "version": "C1",
+          "kind": "correction"
+        },
+        "statusCounts": {
+          "草稿": 15,
+          "待确认": 250,
+          "已确认": 127,
+          "已撤回": 9
+        },
+        "signers": []
+      }
+    },
+    {
+      "name": "签收后 V0 导出",
+      "file": "/workspace/verify/reports/ui_proof_V0_signed_jia.csv",
+      "source": "browser-download:R-20261209-0001-V0.csv",
+      "audit": {
+        "rowCount": 401,
+        "idsContinuous1_401": true,
+        "idSetSha": "2f6d0994f30b39c6",
+        "anchor201": {
+          "code": "CONT-0201",
+          "status": "待确认",
+          "bucket": "待审",
+          "signer": "甲",
+          "closing": "是",
+          "version": "V0",
+          "kind": "original"
+        },
+        "statusCounts": {
+          "草稿": 15,
+          "待确认": 251,
+          "已确认": 126,
+          "已撤回": 9
+        },
+        "signers": [
+          "甲"
+        ]
+      }
+    },
+    {
+      "name": "签收后 C1 导出",
+      "file": "/workspace/verify/reports/ui_proof_C1_signed_yi.csv",
+      "source": "browser-download:R-20261209-0001-C1.csv",
+      "audit": {
+        "rowCount": 401,
+        "idsContinuous1_401": true,
+        "idSetSha": "2f6d0994f30b39c6",
+        "anchor201": {
+          "code": "CONT-0201",
+          "status": "已确认",
+          "bucket": "已审",
+          "signer": "乙",
+          "closing": "否",
+          "version": "C1",
+          "kind": "correction"
+        },
+        "statusCounts": {
+          "草稿": 15,
+          "待确认": 250,
+          "已确认": 127,
+          "已撤回": 9
+        },
+        "signers": [
+          "乙"
+        ]
+      }
+    },
+    {
+      "name": "页头「导出清单」按钮（结案版本）",
+      "file": "/workspace/verify/reports/ui_proof_header_export.csv",
+      "source": "browser-download:R-20261209-0001-V0.csv",
+      "audit": {
+        "rowCount": 401,
+        "idsContinuous1_401": true,
+        "idSetSha": "2f6d0994f30b39c6",
+        "anchor201": {
+          "code": "CONT-0201",
+          "status": "待确认",
+          "bucket": "待审",
+          "signer": "甲",
+          "closing": "是",
+          "version": "V0",
+          "kind": "original"
+        },
+        "statusCounts": {
+          "草稿": 15,
+          "待确认": 251,
+          "已确认": 126,
+          "已撤回": 9
+        },
+        "signers": [
+          "甲"
+        ]
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "textModal": "第1条 合同原文（渐进统计演练固定文本）：本合同为合同工作台401条场景的第1号记录，约定标的、价款、付款节点、交付与验收、违约责任及保密义务；在统计末批尚未返回时，审查员可先打开本原文并办理，轮次统计以封存版本为准，不与在途分页混用。",
+  "window2": {
+    "roundIdFilled": "R-20261209-0001",
+    "operator": "乙",
+    "resultText": "更正 CORR-201-0001 已受理：#201 待确认 → 已确认（办理人 乙，数据版本 V1）；释放闸门 [\"contract-last\"]；轮次 R-20261209-0001 已挂接 C1。",
+    "statusText": "场景数据：401 条已就绪 ｜D0 分布 草稿 15、 待确认 251、 已确认 126、 已撤回 9 ｜数据修订 V0 闸门： contract-last：已武装·等待末批contract-legacy-last：已释放（prepare-reset）"
+  },
+  "checkpointA": {
+    "at": "2026-12-08T19:07:23.163Z",
+    "footerTotal": "共 401 条合同管理记录",
+    "footerRound": "轮次 R-20261209-0001 · 已加载 400 行 · 版本 V0",
+    "roundId": "R-20261209-0001",
+    "roundMembers": "400/401 成员 · 去重 400",
+    "roundProgress": "批次 4/5（80%）",
+    "bannerTestid": "round-banner-incomplete",
+    "banner": "统计轮次 R-20261209-0001 汇总未完成 已收批次 4/5（400/401 条）， 末批在途不遮挡首条记录；全量分布取自开轮快照 V0，可先查看原文与办理，齐备封存后再提交统计复核。",
+    "drift": null,
+    "notice": null,
+    "actionError": null,
+    "stats": [
+      {
+        "label": "合同总数",
+        "value": "401"
+      },
+      {
+        "label": "待确认合同",
+        "value": "251"
+      },
+      {
+        "label": "已确认合同",
+        "value": "126"
+      }
+    ],
+    "legends": [
+      {
+        "testid": "legend-草稿",
+        "text": "草稿：15V0 快照",
+        "count": 15
+      },
+      {
+        "testid": "legend-待确认",
+        "text": "待确认：251V0 快照",
+        "count": 251
+      },
+      {
+        "testid": "legend-已确认",
+        "text": "已确认：126V0 快照",
+        "count": 126
+      },
+      {
+        "testid": "legend-已撤回",
+        "text": "已撤回：9V0 快照",
+        "count": 9
+      }
+    ],
+    "batchRows": [
+      {
+        "testid": "batch-row-0",
+        "state": "done",
+        "ms": "175",
+        "text": "第 1/5 批 1–100 已到达（100 条） 175 ms — —"
+      },
+      {
+        "testid": "batch-row-1",
+        "state": "done",
+        "ms": "152",
+        "text": "第 2/5 批 101–200 已到达（100 条） 152 ms — —"
+      },
+      {
+        "testid": "batch-row-2",
+        "state": "done",
+        "ms": "168",
+        "text": "第 3/5 批 201–300 已到达（100 条） 168 ms — —"
+      },
+      {
+        "testid": "batch-row-3",
+        "state": "done",
+        "ms": "202",
+        "text": "第 4/5 批 301–400 已到达（100 条） 202 ms — —"
+      },
+      {
+        "testid": "batch-row-4",
+        "state": "pending",
+        "ms": "",
+        "text": "第 5/5 批 401–401 等待中… — — —"
+      }
+    ],
+    "tableRowCount": 400,
+    "row1": {
+      "status": "待确认",
+      "visible": true,
+      "rect": {
+        "x": 258,
+        "y": 644,
+        "w": 1138,
+        "h": 110
+      },
+      "text": "渐进演练合同第001号 上海云启数据股份有限公司 2026-10-02 CONT-0001 李四 V2.0 401条渐进统计演练固定数据 · 第1条 待确认 查看原文 登记合同 提交确认 撤回记录",
+      "viewTextButton": true,
+      "viewTextVisible": true
+    },
+    "row201Status": "待确认",
+    "row401Present": false,
+    "signRows": [],
+    "signerNames": [],
+    "exportButtons": []
+  },
+  "checkpointB": {
+    "at": "2026-12-08T19:07:25.593Z",
+    "footerTotal": "共 401 条合同管理记录",
+    "footerRound": "轮次 R-20261209-0001 · 已加载 401 行 · 版本 V0",
+    "roundId": "R-20261209-0001",
+    "roundMembers": "401/401 成员 · 去重 401",
+    "roundProgress": "批次 5/5（100%）",
+    "bannerTestid": "round-banner-sealed",
+    "banner": "轮次成员已齐备并封存：版本 V0（401 名成员） 快照哈希 49f60c59be42c199；统计、页面可见状态与版本导出同属该版本，可在下方签收核销。",
+    "drift": "版本漂移对账（首屏归属版本可解释本次办理）： 合同 #201（CONT-0201）：轮次快照为「待确认」，实时数据为「已确认」 更正 CORR-201-0001：#201 待确认 → 已确认（办理人 乙，2026-12-09T03:07:23.830+08:00） 两个版本总条数均为 401，但待审/已审成员发生迁移；逐成员名册对账才能发现一条多算、一条漏算。",
+    "notice": "轮次 R-20261209-0001 成员已齐备（401/401），原版快照 V0 已封存，可核对分布并签收核销。",
+    "actionError": null,
+    "stats": [
+      {
+        "label": "合同总数",
+        "value": "401"
+      },
+      {
+        "label": "待确认合同",
+        "value": "251"
+      },
+      {
+        "label": "已确认合同",
+        "value": "126"
+      }
+    ],
+    "legends": [
+      {
+        "testid": "legend-草稿",
+        "text": "草稿：15V0 快照",
+        "count": 15
+      },
+      {
+        "testid": "legend-待确认",
+        "text": "待确认：251V0 快照",
+        "count": 251
+      },
+      {
+        "testid": "legend-已确认",
+        "text": "已确认：126V0 快照",
+        "count": 126
+      },
+      {
+        "testid": "legend-已撤回",
+        "text": "已撤回：9V0 快照",
+        "count": 9
+      }
+    ],
+    "batchRows": [
+      {
+        "testid": "batch-row-0",
+        "state": "done",
+        "ms": "175",
+        "text": "第 1/5 批 1–100 已到达（100 条） 175 ms — —"
+      },
+      {
+        "testid": "batch-row-1",
+        "state": "done",
+        "ms": "152",
+        "text": "第 2/5 批 101–200 已到达（100 条） 152 ms — —"
+      },
+      {
+        "testid": "batch-row-2",
+        "state": "done",
+        "ms": "168",
+        "text": "第 3/5 批 201–300 已到达（100 条） 168 ms — —"
+      },
+      {
+        "testid": "batch-row-3",
+        "state": "done",
+        "ms": "202",
+        "text": "第 4/5 批 301–400 已到达（100 条） 202 ms — —"
+      },
+      {
+        "testid": "batch-row-4",
+        "state": "done",
+        "ms": "2559",
+        "text": "第 5/5 批 401–401 已到达（1 条） 2559 ms 2327 ms correction:CORR-201"
+      }
+    ],
+    "tableRowCount": 401,
+    "row1": {
+      "status": "待确认",
+      "visible": true,
+      "rect": {
+        "x": 258,
+        "y": 644,
+        "w": 1138,
+        "h": 110
+      },
+      "text": "渐进演练合同第001号 上海云启数据股份有限公司 2026-10-02 CONT-0001 李四 V2.0 401条渐进统计演练固定数据 · 第1条 待确认 查看原文 登记合同 提交确认 撤回记录",
+      "viewTextButton": true,
+      "viewTextVisible": true
+    },
+    "row201Status": "待确认",
+    "row401Present": true,
+    "signRows": [],
+    "signerNames": [],
+    "exportButtons": [
+      {
+        "testid": "export-v0",
+        "text": "导出 V0 名册",
+        "disabled": false
+      },
+      {
+        "testid": "export-c1",
+        "text": "导出 C1 名册",
+        "disabled": false
+      }
+    ]
+  },
+  "checkpointC": {
+    "at": "2026-12-08T19:07:27.329Z",
+    "footerTotal": "共 401 条合同管理记录",
+    "footerRound": "轮次 R-20261209-0001 · 已加载 401 行 · 版本 V0",
+    "roundId": "R-20261209-0001",
+    "roundMembers": "401/401 成员 · 去重 401",
+    "roundProgress": "批次 5/5（100%）",
+    "bannerTestid": "round-banner-closed",
+    "banner": "本轮已核销结案：甲 签收版本 V0 同一轮只允许核销一次；结案导出即版本 V0 的成员名册，后续更正走独立增量签收。",
+    "drift": "版本漂移对账（首屏归属版本可解释本次办理）： 合同 #201（CONT-0201）：轮次快照为「待确认」，实时数据为「已确认」 更正 CORR-201-0001：#201 待确认 → 已确认（办理人 乙，2026-12-09T03:07:23.830+08:00） 两个版本总条数均为 401，但待审/已审成员发生迁移；逐成员名册对账才能发现一条多算、一条漏算。",
+    "notice": "更正版本 C1 已由 乙 另签。",
+    "actionError": null,
+    "stats": [
+      {
+        "label": "合同总数",
+        "value": "401"
+      },
+      {
+        "label": "待确认合同",
+        "value": "251"
+      },
+      {
+        "label": "已确认合同",
+        "value": "126"
+      }
+    ],
+    "legends": [
+      {
+        "testid": "legend-草稿",
+        "text": "草稿：15已核销 V0",
+        "count": 15
+      },
+      {
+        "testid": "legend-待确认",
+        "text": "待确认：251已核销 V0",
+        "count": 251
+      },
+      {
+        "testid": "legend-已确认",
+        "text": "已确认：126已核销 V0",
+        "count": 126
+      },
+      {
+        "testid": "legend-已撤回",
+        "text": "已撤回：9已核销 V0",
+        "count": 9
+      }
+    ],
+    "batchRows": [
+      {
+        "testid": "batch-row-0",
+        "state": "done",
+        "ms": "175",
+        "text": "第 1/5 批 1–100 已到达（100 条） 175 ms — —"
+      },
+      {
+        "testid": "batch-row-1",
+        "state": "done",
+        "ms": "152",
+        "text": "第 2/5 批 101–200 已到达（100 条） 152 ms — —"
+      },
+      {
+        "testid": "batch-row-2",
+        "state": "done",
+        "ms": "168",
+        "text": "第 3/5 批 201–300 已到达（100 条） 168 ms — —"
+      },
+      {
+        "testid": "batch-row-3",
+        "state": "done",
+        "ms": "202",
+        "text": "第 4/5 批 301–400 已到达（100 条） 202 ms — —"
+      },
+      {
+        "testid": "batch-row-4",
+        "state": "done",
+        "ms": "2559",
+        "text": "第 5/5 批 401–401 已到达（1 条） 2559 ms 2327 ms correction:CORR-201"
+      }
+    ],
+    "tableRowCount": 401,
+    "row1": {
+      "status": "待确认",
+      "visible": true,
+      "rect": {
+        "x": 258,
+        "y": -43733,
+        "w": 1138,
+        "h": 110
+      },
+      "text": "渐进演练合同第001号 上海云启数据股份有限公司 2026-10-02 CONT-0001 李四 V2.0 401条渐进统计演练固定数据 · 第1条 待确认 查看原文 登记合同 提交确认 撤回记录",
+      "viewTextButton": true,
+      "viewTextVisible": true
+    },
+    "row201Status": "待确认",
+    "row401Present": true,
+    "signRows": [
+      "1 甲 AUTH-JIA-HISTORICAL-ROUND V0（R-20261209-0001-V0） 整轮核销 2026-12-09T03:07:26.024+08:00 甲 按授权对 V0 办理统计复核核销",
+      "2 乙 AUTH-YI-ONE-CORRECTION C1（R-20261209-0001-C1） 更正签收 2026-12-09T03:07:26.405+08:00 乙 依本轮一次更正授权签署更正增量 C1"
+    ],
+    "signerNames": [
+      "甲",
+      "乙"
+    ],
+    "exportButtons": [
+      {
+        "testid": "export-v0",
+        "text": "导出 V0 名册（签收人：甲）",
+        "disabled": false
+      },
+      {
+        "testid": "export-c1",
+        "text": "导出 C1 名册（签收人：乙）",
+        "disabled": false
+      }
+    ]
+  }
+}

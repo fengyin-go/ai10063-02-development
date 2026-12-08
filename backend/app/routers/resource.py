@@ -10,6 +10,7 @@ from fastapi.responses import StreamingResponse
 
 from app.schemas import ActionPayload, ActionResult, EntryPayload, PageResult
 from app.services import service_for
+from app.progressive import gate as slow_last_page_gate
 
 router = APIRouter(prefix="/api", tags=["业务资源"])
 
@@ -38,6 +39,10 @@ def list_entries(
     }
     items, total = service.list_entries(
         filters=filters, keyword=keyword, status=status, page=page, size=size)
+    # 场景闸门：仅在显式武装 legacy 末页停顿时阻塞通用分页的最后一页，
+    # 用于复现「旧前端循环拉完全部页才渲染」的慢末页故障；默认不武装即无开销。
+    if module == "contract":
+        slow_last_page_gate.wait_legacy(page, size, total)
     return PageResult(items=items, total=total, page=page, size=size)
 
 

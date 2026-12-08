@@ -79,3 +79,21 @@ npm run dev
 ## 工作台使用
 
 分类器在本机用带标签的反馈样本构建 TF-IDF 向量，按余弦相似度寻找邻近样本。样本不足或类别分数接近时转人工复核，复核记录会进入后续预测。无需模型密钥。
+
+## 合同工作台 · 渐进统计与统计轮次核销
+
+`/contract`（合同管理）新增**渐进统计轮次**能力，解决「401 条记录、最后一页停住时旧前端要拉完全部页才渲染，页面显示共 0 条、首条不可见」的问题：
+
+- **首批即办理**：开轮 `POST /api/progressive/rounds` 立即返回全量总数与钉住快照的状态分布；前端按每批 100 条逐批渲染，首批（CONT-0001）到达即可见、可点「查看原文」、可办理，末批在途只在状态条标注「汇总未完成 4/5（400/401）」。
+- **同一数据版本**：轮次开轮钉住成员快照（`snapshot_hash`），分批只从快照读数；全部批次到达且服务端核对批次序号、成员并集、去重后才能 `POST /api/progressive/rounds/{id}/seal` 封存版本（`V0` 原版 / `C1` 更正增量 / `V1` 更正后重基）。统计卡、状态分布、页面行、版本 CSV 导出全部取自同一封存版本。
+- **更正与双签**：第 201 条更正（待确认→已确认）在首批已读、末批未到时受理，产生 `CORR-201-xxxx` 与 C1；固定授权甲（旧轮 V0 历史签收权，可核销原版）、乙（本轮一次更正权，可另签 C1 或接手未签整轮签 V1）。同一轮 `closure` 核销仅一次，重复/越权返回 409/403；`GET /api/progressive/rounds/{id}/export?version=V0|C1|V1` 导出含成员编号与实际签收人的名册。
+- **慢末页演练**：`POST /api/progressive/scenario/prepare`（重置 401 条固定场景）、`/scenario/arm-stall`（武装末页闸门）、`/scenario/release-stall`、`/scenario/correct-anchor`（跨窗口更正并释放末页）；页面内嵌「渐进统计演练控制台」，独立控制台路由 `/scenario` 可在另一窗口操作。
+
+完整请求时序、真实页面读数、甲/乙签收顺序交换与导出成员审计由 `verify/` 下脚本复现，证据见 `verify/reports/`（`sign_matrix.md` 37/37 断言、`ui_proof.md` 26/26 断言 + 截图 + CSV）：
+
+```bash
+cd verify && ./run_all.sh        # 启动服务并运行两套取证
+```
+
+核心后端实现：`backend/app/progressive.py`（轮次/版本/闸门/授权/签收/导出）、`backend/app/routers/progressive.py`；前端：`frontend/src/composables/useProgressiveRound.ts`、`frontend/src/api/progressive.ts`、`frontend/src/views/WorkbenchView.vue`（仅 `contract` 模块开启 `progressive: true`，其余 17 个模块保持原加载逻辑）、`frontend/src/components/ScenarioConsolePanel.vue`。
+
